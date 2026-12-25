@@ -38,19 +38,19 @@ services:
     # ----------------
     environment:
       PORT: 3000
-    # ----------------
+      MESSAGE: ${MESSAGE:-Hello Default World}    # ----------------
 
     # VOLUMES: Connects storage/folders between your laptop and the container.
     # Without volumes, containers are isolated and ignore your live VS Code edits.
     # ----------------
-    volumes:
-      # 1. BIND MOUNT (Laptop Folder : Container Folder)
-      # Links your current project folder (.) directly to /app (the WORKDIR in your Dockerfile).
-      # When you save a file in VS Code, it updates inside /app immediately, and 'node --watch' restarts the server.
-      - .:/app
+    # volumes:
+    #   # 1. BIND MOUNT (Laptop Folder : Container Folder)
+    #   # Links your current project folder (.) directly to /app (the WORKDIR in your Dockerfile).
+    #   # When you save a file in VS Code, it updates inside /app immediately, and 'node --watch' restarts the server.
+    #   - .:/app
 
-      # 2. ANONYMOUS VOLUME (Container Folder Only)
-      # Protects /app/node_modules inside the container from being hidden or overwritten by the line above.
-      # Docker keeps the Linux packages it installed during 'RUN npm ci' untouched.
-      - /app/node_modules
-    # ----------------
+    #   # 2. ANONYMOUS VOLUME (Container Folder Only)
+    #   # Protects /app/node_modules inside the container from being hidden or overwritten by the line above.
+    #   # Docker keeps the Linux packages it installed during 'RUN npm ci' untouched.
+    #   - /app/node_modules
+    # # ----------------
