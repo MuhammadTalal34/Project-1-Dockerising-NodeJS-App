@@ -25,3 +25,7 @@ Docker images are built in layers, with each instruction in the Dockerfile addin
 
 ### https://medium.com/@osamamahaar/difference-between-single-stage-and-multi-stage-builds-in-docker-3df6d7e0b277
 
+
+### Dont Forget 
+npm ci requires the lockfile, installs its locked versions, and fails if it disagrees with package.json. --omit=dev is a separate choice that leaves development dependencies out of the image.
+
