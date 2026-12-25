@@ -54,5 +54,5 @@ EXPOSE 3000
 
 # CMD: Sets the default command a container runs when it starts from the image.
 # ----------------
-CMD ["node","index.js"]
+CMD ["npm","run","dev"]
 # ----------------

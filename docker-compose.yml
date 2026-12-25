@@ -1,0 +1,56 @@
+# ==============================================================================
+# DOCKER COMPOSE FILE (compose.yaml)
+# Think of this file as the "remote control" that starts, configures, and 
+# connects your containers together so you don't have to type long terminal commands.
+# ==============================================================================
+
+
+# SERVICES: Top-level section that lists all the containers we want to run.
+# Every item indented underneath 'services:' becomes its own isolated container.
+# ----------------
+services:
+# ----------------
+
+  # SERVICE NAME: A custom nickname you invent for this container (e.g., web, api, my-node-app).
+  # Docker also uses this exact name as a network hostname if other containers need to talk to it.
+  # ----------------
+  my-node-app:
+  # ----------------
+
+    # BUILD: Tells Docker to build an image using the 'Dockerfile' located in THIS folder (.).
+    # (If we were using a pre-made tool like Postgres or Redis, we would write 'image:' instead).
+    # ----------------
+    build: .
+    # ----------------
+
+    # PORTS: Connects your laptop's network ports to the container's internal ports.
+    # Format is ALWAYS "HOST_PORT:CONTAINER_PORT" (Outside : Inside).
+    # Left (3000)  = Port on your laptop (http://localhost:3000 in your browser).
+    # Right (3000) = Port inside the container (matches EXPOSE 3000 in your Dockerfile).
+    # ----------------
+    ports:
+      - "3000:3000"
+    # ----------------
+
+    # ENVIRONMENT: Sets environment variables inside the container's Linux OS.
+    # Your Node.js code reads these using 'process.env.PORT'.
+    # Note: Always leave a space after the colon (PORT: 3000).
+    # ----------------
+    environment:
+      PORT: 3000
+    # ----------------
+
+    # VOLUMES: Connects storage/folders between your laptop and the container.
+    # Without volumes, containers are isolated and ignore your live VS Code edits.
+    # ----------------
+    volumes:
+      # 1. BIND MOUNT (Laptop Folder : Container Folder)
+      # Links your current project folder (.) directly to /app (the WORKDIR in your Dockerfile).
+      # When you save a file in VS Code, it updates inside /app immediately, and 'node --watch' restarts the server.
+      - .:/app
+
+      # 2. ANONYMOUS VOLUME (Container Folder Only)
+      # Protects /app/node_modules inside the container from being hidden or overwritten by the line above.
+      # Docker keeps the Linux packages it installed during 'RUN npm ci' untouched.
+      - /app/node_modules
+    # ----------------
